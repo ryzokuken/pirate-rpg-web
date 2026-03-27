@@ -3,7 +3,7 @@ import type { ActionId } from '../systems/actions.ts';
 import { getAvailableActions, ACTIONS } from '../systems/actions.ts';
 
 export function renderActions(world: World, onAction: (id: ActionId) => void): void {
-  const el = document.getElementById('actions');
+  const el = document.querySelector('#actions');
   if (!el) return;
   el.replaceChildren();
   const availableIds = new Set(getAvailableActions(world).map(a => a.id));

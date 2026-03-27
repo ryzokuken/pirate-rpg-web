@@ -30,7 +30,7 @@ function makeSep(): HTMLElement {
 }
 
 export function renderStatsBar(world: World): void {
-  const el = document.getElementById('stats-bar');
+  const el = document.querySelector('#stats-bar');
   if (!el) return;
   el.replaceChildren();
   const s = getComponent(world, 'survival', world.playerId) as SurvivalComponent | undefined;
@@ -39,10 +39,10 @@ export function renderStatsBar(world: World): void {
     ['Belly', s.belly], ['Hydration', s.hydration],
     ['Vigor', s.vigor], ['Nerve', s.nerve], ['Sobriety', s.sobriety],
   ];
-  stats.forEach(([label, value], i) => {
+  for (let i = 0; i < stats.length; i++) {
     if (i > 0) el.appendChild(makeSep());
-    el.appendChild(makeStatGroup(label, value));
-  });
+    el.appendChild(makeStatGroup(stats[i]![0], stats[i]![1]));
+  }
   const info = document.createElement('span');
   info.className = 'world-info';
   const { state } = world;

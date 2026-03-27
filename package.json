@@ -1,24 +1,24 @@
 {
   "name": "pirate-rpg",
-  "version": "1.0.0",
-  "description": "",
+  "version": "0.1.0",
+  "description": "A pirate-era browser RPG set in the Golden Age of Piracy",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "pnpm typecheck && vite build",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "oxlint src/"
+    "lint": "oxlint src/",
+    "check": "pnpm lint && pnpm typecheck"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "packageManager": "pnpm@10.32.1",
   "devDependencies": {
-    "@types/node": "^25.5.0",
-    "oxlint": "^1.57.0",
-    "typescript": "^6.0.2",
-    "vite": "^8.0.3",
-    "vitest": "^4.1.1"
+    "@types/node": "25.5.0",
+    "oxlint": "1.57.0",
+    "typescript": "6.0.2",
+    "vite": "8.0.3",
+    "vitest": "4.1.1"
   }
 }

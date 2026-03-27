@@ -1,5 +1,5 @@
 export function appendNarrative(text: string, style: 'normal' | 'event' | 'dim' = 'normal'): void {
-  const el = document.getElementById('narrative');
+  const el = document.querySelector('#narrative');
   if (!el) return;
   const div = document.createElement('div');
   div.className = 'narrative-line' + (style !== 'normal' ? ` ${style}` : '');
@@ -9,7 +9,7 @@ export function appendNarrative(text: string, style: 'normal' | 'event' | 'dim' 
 }
 
 export function renderLog(lines: string[]): void {
-  const el = document.getElementById('narrative');
+  const el = document.querySelector('#narrative');
   if (!el) return;
   el.replaceChildren();
   for (const line of lines) {

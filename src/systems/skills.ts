@@ -6,7 +6,7 @@ export function awardXp(skills: SkillsComponent, name: SkillName, amount: number
   const current = skills[name];
   let { level, xp } = current;
   xp += amount;
-  while (level < 9 && xp >= XP_THRESHOLDS[level + 1]) {
+  while (level < 9 && xp >= XP_THRESHOLDS[level + 1]!) {
     level++;
   }
   if (level === 9) xp = XP_THRESHOLDS[9];
