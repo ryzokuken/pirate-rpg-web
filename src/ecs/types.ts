@@ -5,6 +5,7 @@ import type { InventoryComponent } from '../components/inventory.ts';
 import type { WoundsComponent } from '../components/wounds.ts';
 import type { RankComponent } from '../components/rank.ts';
 import type { NpcComponent } from '../components/npc.ts';
+import type { DiscoveryComponent } from '../components/discovery.ts';
 
 export type EntityId = number;
 
@@ -19,6 +20,7 @@ export interface Components {
   wounds:     ComponentMap<WoundsComponent>;
   rank:       ComponentMap<RankComponent>;
   npc:        ComponentMap<NpcComponent>;
+  discovery:  ComponentMap<DiscoveryComponent>;
 }
 
 export type WindCondition = 'calm' | 'light' | 'fair' | 'strong' | 'storm';

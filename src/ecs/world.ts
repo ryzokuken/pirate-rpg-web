@@ -15,7 +15,7 @@ export function createWorld(): World {
     entities: [],
     components: {
       survival: {}, attributes: {}, skills: {},
-      inventory: {}, wounds: {}, rank: {}, npc: {},
+      inventory: {}, wounds: {}, rank: {}, npc: {}, discovery: {},
     },
     state: defaultState,
     log: [],

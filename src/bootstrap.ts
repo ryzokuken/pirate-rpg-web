@@ -6,6 +6,7 @@ import { createInventory } from './components/inventory.ts';
 import { createWounds } from './components/wounds.ts';
 import { createRank } from './components/rank.ts';
 import { createNpc } from './components/npc.ts';
+import { createDiscovery } from './components/discovery.ts';
 import { NPC_TEMPLATES } from './data/npcs.ts';
 import type { World } from './ecs/types.ts';
 
@@ -20,6 +21,7 @@ export function buildNewWorld(): World {
   addComponent(world, 'inventory',  playerId, createInventory(attrs.brawn));
   addComponent(world, 'wounds',     playerId, createWounds());
   addComponent(world, 'rank',       playerId, createRank());
+  addComponent(world, 'discovery',  playerId, createDiscovery(['docks', 'tavern', 'market']));
   for (const template of NPC_TEMPLATES) {
     const npcId = createEntity(world);
     addComponent(world, 'npc', npcId, createNpc(template.name, template.role, template.personality, template.id));
