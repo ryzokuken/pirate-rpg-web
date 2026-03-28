@@ -2,6 +2,7 @@ import type { World } from '../ecs/types.ts';
 import type { ActionId } from '../systems/actions.ts';
 import type { UIState } from './state.ts';
 import { Header } from './layout/Header.tsx';
+import { Ocean } from './scenes/Ocean.tsx';
 
 interface AppProps {
   world: World;
@@ -18,7 +19,7 @@ export function App({ world, ui, onAction }: AppProps) {
       <Header world={world} ui={ui} />
       <main class="scene-viewport" aria-live="polite">
         {panel === 'none'
-          ? renderScene(scene, onAction)
+          ? renderScene(scene, world, onAction)
           : renderPanel(panel, ui)}
       </main>
     </>
@@ -27,11 +28,12 @@ export function App({ world, ui, onAction }: AppProps) {
 
 function renderScene(
   scene: UIState['scene']['value'],
-  _onAction: (id: ActionId) => void,
+  world: World,
+  onAction: (id: ActionId) => void,
 ) {
   switch (scene.type) {
     case 'ocean':
-      return <p>Ocean scene placeholder — next task</p>;
+      return <Ocean world={world} onAction={onAction} />;
     default:
       return <p>Scene: {scene.type} (coming soon)</p>;
   }
