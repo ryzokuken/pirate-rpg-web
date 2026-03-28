@@ -60,7 +60,6 @@ body {
 .header-meters {
   display: flex;
   gap: var(--space-1);
-  flex-wrap: wrap;
   align-items: center;
 }
 
@@ -81,7 +80,7 @@ body {
 }
 
 .meter-bar {
-  width: 3rem;
+  width: 2rem;
   height: 0.4rem;
   background: var(--border);
   border-radius: 2px;
@@ -119,8 +118,11 @@ body {
   background: none;
   border: 1px solid transparent;
   color: var(--text-dim);
-  font-size: var(--text-base);
-  padding: 0.25rem 0.4rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.5rem;
   cursor: pointer;
   border-radius: 2px;
   transition: color 0.15s, border-color 0.15s;
@@ -202,7 +204,8 @@ body {
 }
 
 .ocean-log {
-  margin-top: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -257,25 +260,24 @@ body {
 .compass-dir {
   background: var(--btn-sea);
   border: 1px solid var(--btn-border);
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-family: 'Courier New', monospace;
   font-size: 0.65rem;
-  cursor: default;
   border-radius: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
+  opacity: 0.35;
+  user-select: none;
 }
 
 .compass-dir.current {
   color: var(--accent-gold);
   border-color: var(--accent-gold);
   font-weight: bold;
+  opacity: 1;
 }
-
-.compass-dir:disabled { opacity: 0.5; }
-.compass-dir.current:disabled { opacity: 1; }
 
 /* Watch action strip - 3x2 grid */
 .watch-strip {
@@ -313,13 +315,6 @@ body {
 }
 
 .watch-action-label { font-size: var(--text-sm); }
-
-.watch-action-short {
-  font-size: 0.6rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
 
 /* Tooltip */
 .tooltip-anchor {
@@ -817,7 +812,7 @@ body {
 /* Responsive */
 @media (max-width: 600px) {
   .header      { flex-direction: column; gap: var(--space-1); }
-  .meter-bar   { width: 2rem; }
+  .meter-bar   { width: 1.5rem; }
   .meter-label { width: 1.8rem; font-size: 0.6rem; }
   .ocean-actions { flex-direction: column; gap: var(--space-1); }
   .watch-strip { grid-template-columns: repeat(3, 1fr); width: 100%; }
@@ -865,7 +860,8 @@ body {
 }
 
 .city-log {
-  margin-top: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -1022,7 +1018,8 @@ body {
 }
 
 .loc-log {
-  margin-top: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;

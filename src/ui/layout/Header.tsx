@@ -18,12 +18,12 @@ function meterClass(value: number): string {
 }
 
 const PANEL_ICONS: { panel: PanelView; icon: string; label: string }[] = [
-  { panel: 'character', icon: '☰',  label: 'Character' },
-  { panel: 'inventory', icon: '📦', label: 'Inventory' },
-  { panel: 'skills',    icon: '✦',  label: 'Skills'    },
-  { panel: 'map',       icon: '🗺', label: 'Map'       },
-  { panel: 'crew',      icon: '👥', label: 'Crew'      },
-  { panel: 'quests',    icon: '📜', label: 'Quests'    },
+  { panel: 'character', icon: 'Chr', label: 'Character' },
+  { panel: 'inventory', icon: 'Inv', label: 'Inventory' },
+  { panel: 'skills',    icon: 'Skl', label: 'Skills'    },
+  { panel: 'map',       icon: 'Map', label: 'Map'       },
+  { panel: 'crew',      icon: 'Crw', label: 'Crew'      },
+  { panel: 'quests',    icon: 'Qst', label: 'Quests'    },
 ];
 
 interface HeaderProps {

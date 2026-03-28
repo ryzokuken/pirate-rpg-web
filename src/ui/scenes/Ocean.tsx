@@ -4,14 +4,14 @@ import { getAvailableActions, ACTIONS } from '../../systems/actions.ts';
 
 const COMPASS_DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] as const;
 
-const WATCH_ACTIONS: { id: ActionId; label: string; short: string }[] = [
-  { id: 'work',      label: 'Work',      short: 'WRK' },
-  { id: 'rest',      label: 'Rest',      short: 'RST' },
-  { id: 'train',     label: 'Train',     short: 'TRN' },
-  { id: 'fish',      label: 'Fish',      short: 'FSH' },
-  { id: 'socialize', label: 'Socialize', short: 'SOC' },
-  { id: 'explore',   label: 'Explore',   short: 'EXP' },
-  { id: 'make-port', label: 'Make Port', short: 'PRT' },
+const WATCH_ACTIONS: { id: ActionId; label: string }[] = [
+  { id: 'work',      label: 'Work'      },
+  { id: 'rest',      label: 'Rest'      },
+  { id: 'train',     label: 'Train'     },
+  { id: 'fish',      label: 'Fish'      },
+  { id: 'socialize', label: 'Socialize' },
+  { id: 'explore',   label: 'Explore'   },
+  { id: 'make-port', label: 'Make Port' },
 ];
 
 interface OceanProps {
@@ -45,21 +45,19 @@ export function Ocean({ world, onAction }: OceanProps) {
         )}
       </div>
       <div class="ocean-actions">
-        <div class="compass-rose" role="group" aria-label="Navigation compass">
+        <div class="compass-rose" role="img" aria-label={`Heading ${state.heading}`}>
           {COMPASS_DIRS.map(dir => (
-            <button
+            <div
               key={dir}
               class={`compass-dir${state.heading === dir ? ' current' : ''}`}
-              disabled
-              aria-label={`Head ${dir}`}
-              title={`Head ${dir} (navigation not yet available)`}
+              aria-hidden="true"
             >
               {dir}
-            </button>
+            </div>
           ))}
         </div>
         <div class="watch-strip" role="group" aria-label="Watch actions">
-          {WATCH_ACTIONS.map(({ id, label, short }) => {
+          {WATCH_ACTIONS.map(({ id, label }) => {
             const def = ACTIONS.find(a => a.id === id);
             const enabled = available.has(id);
             return (
@@ -72,7 +70,6 @@ export function Ocean({ world, onAction }: OceanProps) {
                 aria-label={label}
               >
                 <span class="watch-action-label">{label}</span>
-                <span class="watch-action-short">{short}</span>
               </button>
             );
           })}
