@@ -1,8 +1,11 @@
 import type { World } from '../ecs/types.ts';
 import type { ActionId } from '../systems/actions.ts';
+import type { LocationActionDef } from '../data/locations.ts';
 import type { UIState, PanelView } from './state.ts';
 import { Header } from './layout/Header.tsx';
 import { Ocean } from './scenes/Ocean.tsx';
+import { City } from './scenes/City.tsx';
+import { Location } from './scenes/Location.tsx';
 import { Character } from './panels/Character.tsx';
 import { Skills } from './panels/Skills.tsx';
 import { Inventory } from './panels/Inventory.tsx';
@@ -14,9 +17,13 @@ interface AppProps {
   world: World;
   ui: UIState;
   onAction: (id: ActionId) => void;
+  onLocationAction: (action: LocationActionDef) => void;
+  onDepart: () => void;
 }
 
-export function App({ world, ui, onAction }: AppProps) {
+export function App({
+  world, ui, onAction, onLocationAction, onDepart,
+}: AppProps) {
   const scene = ui.scene.value;
   const panel = ui.panel.value;
 
@@ -25,7 +32,9 @@ export function App({ world, ui, onAction }: AppProps) {
       <Header world={world} ui={ui} />
       <main class="scene-viewport" aria-live="polite">
         {panel === 'none'
-          ? renderScene(scene, world, onAction)
+          ? renderScene(
+            scene, world, ui, onAction, onLocationAction, onDepart,
+          )
           : renderPanel(panel, world, ui)}
       </main>
     </>
@@ -35,13 +44,34 @@ export function App({ world, ui, onAction }: AppProps) {
 function renderScene(
   scene: UIState['scene']['value'],
   world: World,
+  ui: UIState,
   onAction: (id: ActionId) => void,
+  onLocationAction: (action: LocationActionDef) => void,
+  onDepart: () => void,
 ) {
   switch (scene.type) {
     case 'ocean':
       return <Ocean world={world} onAction={onAction} />;
+    case 'city':
+      return (
+        <City
+          world={world}
+          ui={ui}
+          portId={scene.portId}
+          onDepart={onDepart}
+        />
+      );
+    case 'location':
+      return (
+        <Location
+          world={world}
+          ui={ui}
+          locationId={scene.locationId}
+          onLocationAction={onLocationAction}
+        />
+      );
     default:
-      return <p>Scene: {scene.type} (coming soon)</p>;
+      return <p>Scene: {(scene as { type: string }).type} (coming soon)</p>;
   }
 }
 

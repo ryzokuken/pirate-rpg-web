@@ -3,10 +3,13 @@ import { signal } from '@preact/signals';
 import './styles.css';
 import { loadWorld } from './save.ts';
 import { buildNewWorld } from './bootstrap.ts';
-import { runWatch } from './engine.ts';
+import {
+  runWatch, runLocationAction, departPort,
+} from './engine.ts';
 import { createUIState, deriveScene } from './ui/state.ts';
 import { App } from './ui/App.tsx';
 import type { ActionId } from './systems/actions.ts';
+import type { LocationActionDef } from './data/locations.ts';
 
 function main(): void {
   const world = loadWorld() ?? buildNewWorld();
@@ -19,12 +22,31 @@ function main(): void {
     tick.value++;
   }
 
+  function onLocationAction(action: LocationActionDef): void {
+    runLocationAction(world, action);
+    tick.value++;
+  }
+
+  function onDepart(): void {
+    departPort(world);
+    ui.scene.value = deriveScene(world);
+    tick.value++;
+  }
+
   const root = document.querySelector('#app');
   if (root == null) return;
 
   function rerender() {
-    // root is non-null — guarded above, TS loses the narrowing across the closure boundary
-    render(<App world={world} ui={ui} onAction={onAction} />, root as HTMLElement);
+    render(
+      <App
+        world={world}
+        ui={ui}
+        onAction={onAction}
+        onLocationAction={onLocationAction}
+        onDepart={onDepart}
+      />,
+      root as HTMLElement,
+    );
   }
 
   tick.subscribe(rerender);
