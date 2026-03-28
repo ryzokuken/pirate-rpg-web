@@ -1,8 +1,14 @@
 import type { World } from '../ecs/types.ts';
 import type { ActionId } from '../systems/actions.ts';
-import type { UIState } from './state.ts';
+import type { UIState, PanelView } from './state.ts';
 import { Header } from './layout/Header.tsx';
 import { Ocean } from './scenes/Ocean.tsx';
+import { Character } from './panels/Character.tsx';
+import { Skills } from './panels/Skills.tsx';
+import { Inventory } from './panels/Inventory.tsx';
+import { Crew } from './panels/Crew.tsx';
+import { Map } from './panels/Map.tsx';
+import { Quests } from './panels/Quests.tsx';
 
 interface AppProps {
   world: World;
@@ -20,7 +26,7 @@ export function App({ world, ui, onAction }: AppProps) {
       <main class="scene-viewport" aria-live="polite">
         {panel === 'none'
           ? renderScene(scene, world, onAction)
-          : renderPanel(panel, ui)}
+          : renderPanel(panel, world, ui)}
       </main>
     </>
   );
@@ -39,18 +45,21 @@ function renderScene(
   }
 }
 
-function renderPanel(panel: string, ui: UIState) {
-  return (
-    <div class="panel-overlay">
-      <button
-        class="panel-close"
-        onClick={() => {
-          ui.panel.value = 'none';
-        }}
-      >
-        ← Back
-      </button>
-      <p>Panel: {panel} (coming soon)</p>
-    </div>
-  );
+function renderPanel(panel: PanelView, world: World, ui: UIState) {
+  switch (panel) {
+    case 'character':
+      return <Character world={world} ui={ui} />;
+    case 'skills':
+      return <Skills world={world} ui={ui} />;
+    case 'inventory':
+      return <Inventory world={world} ui={ui} />;
+    case 'crew':
+      return <Crew world={world} ui={ui} />;
+    case 'map':
+      return <Map ui={ui} />;
+    case 'quests':
+      return <Quests ui={ui} />;
+    case 'none':
+      return null;
+  }
 }
