@@ -16,6 +16,7 @@ import { Quests } from './panels/Quests.tsx';
 interface AppProps {
   world: World;
   ui: UIState;
+  tick: number;
   onAction: (id: ActionId) => void;
   onLocationAction: (action: LocationActionDef) => void;
   onDepart: () => void;

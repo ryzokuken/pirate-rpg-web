@@ -41,6 +41,7 @@ function main(): void {
       <App
         world={world}
         ui={ui}
+        tick={tick.value}
         onAction={onAction}
         onLocationAction={onLocationAction}
         onDepart={onDepart}
