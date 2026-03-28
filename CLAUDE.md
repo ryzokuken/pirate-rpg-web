@@ -1,13 +1,13 @@
 # Pirate RPG — Project Guide
 
-A browser-based RPG set in the Golden Age of Piracy (1680–1730, Atlantic). No frameworks,
-no build-time dependencies beyond Vite. Pure TypeScript compiled to ESM.
+A browser-based RPG set in the Golden Age of Piracy (1680–1730, Atlantic). Preact + signals
+for the UI layer, no other frameworks. Pure TypeScript compiled to ESM via Vite.
 
 ## Toolchain
 
 ```
 pnpm check        # lint + typecheck (run before every commit)
-pnpm test         # vitest run (all 25 tests)
+pnpm test         # vitest run (all 30 tests)
 pnpm dev          # vite dev server
 pnpm build        # typecheck then vite build
 ```
