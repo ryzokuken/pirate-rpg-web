@@ -141,8 +141,12 @@ body {
   scrollbar-color: var(--border) transparent;
 }
 
-/* Panel overlay */
-.panel-overlay { padding: var(--space-3); }
+/* Panel empty state */
+.panel-empty {
+  color: var(--text-dim);
+  font-style: italic;
+  font-size: var(--text-base);
+}
 
 .panel-close {
   background: none;
