@@ -19,7 +19,7 @@ function main(): void {
     tick.value++;
   }
 
-  const root = document.getElementById('app');
+  const root = document.querySelector('#app');
   if (root == null) return;
 
   function rerender() {

@@ -1,4 +1,4 @@
-import { signal } from '@preact/signals';
+import { useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 
 interface TooltipProps {
@@ -7,27 +7,19 @@ interface TooltipProps {
 }
 
 export function Tooltip({ text, children }: TooltipProps) {
-  const visible = signal(false);
+  const [visible, setVisible] = useState(false);
 
   return (
     <span
       class="tooltip-anchor"
-      onMouseEnter={() => {
-        visible.value = true;
-      }}
-      onMouseLeave={() => {
-        visible.value = false;
-      }}
-      onFocus={() => {
-        visible.value = true;
-      }}
-      onBlur={() => {
-        visible.value = false;
-      }}
+      onMouseEnter={() => setVisible(true)}
+      onMouseLeave={() => setVisible(false)}
+      onFocus={() => setVisible(true)}
+      onBlur={() => setVisible(false)}
       tabIndex={0}
     >
       {children}
-      {visible.value && (
+      {visible && (
         <span class="tooltip-bubble" role="tooltip">
           {text}
         </span>
