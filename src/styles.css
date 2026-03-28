@@ -342,6 +342,39 @@ body {
   pointer-events: none;
 }
 
+/* Panel shell */
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-2);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  flex-shrink: 0;
+}
+
+.panel-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: var(--text-xl);
+  color: var(--accent-gold);
+  font-weight: normal;
+}
+
+.panel-body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
 /* Responsive */
 @media (max-width: 600px) {
   .header      { flex-direction: column; gap: var(--space-1); }
