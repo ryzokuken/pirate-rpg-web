@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { createUIState } from './state.ts';
+import {
+  createUIState,
+  setScene,
+  openPanel,
+  closePanel,
+} from './state.ts';
 import { buildNewWorld } from '../bootstrap.ts';
 
 describe('createUIState', () => {
@@ -20,5 +25,28 @@ describe('createUIState', () => {
       type: 'city',
       portId: 'nassau',
     });
+  });
+});
+
+describe('UIState transitions', () => {
+  it('setScene updates scene without affecting panel', () => {
+    const ui = createUIState(buildNewWorld());
+    openPanel(ui, 'inventory');
+    setScene(ui, { type: 'city', portId: 'nassau' });
+    expect(ui.scene.value).toEqual({ type: 'city', portId: 'nassau' });
+    expect(ui.panel.value).toBe('inventory');
+  });
+
+  it('openPanel sets the active panel', () => {
+    const ui = createUIState(buildNewWorld());
+    openPanel(ui, 'character');
+    expect(ui.panel.value).toBe('character');
+  });
+
+  it('closePanel returns to none', () => {
+    const ui = createUIState(buildNewWorld());
+    openPanel(ui, 'skills');
+    closePanel(ui);
+    expect(ui.panel.value).toBe('none');
   });
 });
