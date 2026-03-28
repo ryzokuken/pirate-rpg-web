@@ -375,6 +375,204 @@ body {
   scrollbar-color: var(--border) transparent;
 }
 
+/* Character panel */
+.char-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.char-heading {
+  font-family: 'Courier New', monospace;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.25rem;
+  cursor: default;
+}
+
+.char-heading-danger {
+  color: #c03030;
+  border-color: #c03030;
+}
+
+.char-attrs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.char-attr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.char-attr-name {
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  cursor: help;
+}
+
+.char-attr-derived {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.char-attr-val {
+  font-family: 'Courier New', monospace;
+  font-size: var(--text-base);
+  color: var(--accent-gold);
+  font-weight: bold;
+  min-width: 1.5rem;
+  text-align: right;
+}
+
+.char-survival {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.char-surv-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.char-surv-name {
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+  min-width: 5.5rem;
+  cursor: help;
+}
+
+.char-surv-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.char-surv-bar {
+  flex: 1;
+  height: 0.5rem;
+}
+
+.char-wounds {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.char-wound-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.char-wound-badge {
+  font-family: 'Courier New', monospace;
+  font-size: 0.6rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 2px;
+  cursor: help;
+}
+
+.char-wound-light    { background: #2a2a1a; color: var(--accent-gold); border: 1px solid var(--accent-gold); }
+.char-wound-serious  { background: #2a1a0a; color: #e06030; border: 1px solid #e06030; }
+.char-wound-critical { background: #2a0a0a; color: #e03030; border: 1px solid #e03030; }
+
+.char-wound-type {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.char-wound-timer {
+  font-family: 'Courier New', monospace;
+  font-size: var(--text-sm);
+  color: #e03030;
+}
+
+.char-wound-treated {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.char-rank {
+  font-size: var(--text-lg);
+  color: var(--accent-amber);
+  cursor: help;
+}
+
+/* Skills panel */
+.skill-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skill-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.skill-unused {
+  opacity: 0.4;
+}
+
+.skill-name {
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  min-width: 8rem;
+  cursor: help;
+}
+
+.skill-level {
+  font-family: 'Courier New', monospace;
+  font-size: var(--text-sm);
+  color: var(--accent-gold);
+  min-width: 2.8rem;
+  text-align: right;
+}
+
+.skill-xp-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.skill-xp-bar {
+  flex: 1;
+  height: 0.35rem;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.skill-xp-fill {
+  height: 100%;
+  background: var(--accent-gold);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.skill-xp-text {
+  font-family: 'Courier New', monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
 /* Responsive */
 @media (max-width: 600px) {
   .header      { flex-direction: column; gap: var(--space-1); }
