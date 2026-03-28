@@ -317,6 +317,31 @@ body {
   letter-spacing: 0.08em;
 }
 
+/* Tooltip */
+.tooltip-anchor {
+  position: relative;
+  display: inline-flex;
+  cursor: help;
+}
+
+.tooltip-bubble {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-family: Georgia, 'Times New Roman', serif;
+  padding: 0.4rem 0.6rem;
+  border-radius: 3px;
+  max-width: 20rem;
+  white-space: normal;
+  z-index: 10;
+  pointer-events: none;
+}
+
 /* Responsive */
 @media (max-width: 600px) {
   .header      { flex-direction: column; gap: var(--space-1); }
