@@ -573,6 +573,243 @@ body {
   white-space: nowrap;
 }
 
+/* Inventory panel */
+.inv-empty {
+  font-style: italic;
+  color: var(--text-dim);
+  font-size: var(--text-base);
+  padding: var(--space-2) 0;
+}
+
+.inv-capacity {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  cursor: help;
+  font-family: 'Courier New', monospace;
+  margin-bottom: var(--space-1);
+}
+
+.inv-capacity-label {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.inv-capacity-value {
+  font-size: var(--text-base);
+  color: var(--accent-gold);
+  font-weight: bold;
+}
+
+.inv-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.4rem;
+}
+
+.inv-item {
+  width: 100%;
+  background: var(--btn-sea);
+  border: 1px solid var(--btn-border);
+  color: var(--text-primary);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: var(--text-sm);
+  padding: var(--space-1);
+  cursor: pointer;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  text-align: center;
+  transition: background 0.1s, border-color 0.1s, color 0.1s;
+}
+
+.inv-item:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent-gold);
+  color: var(--accent-amber);
+}
+
+.inv-item-selected {
+  background: var(--bg-hover);
+  border-color: var(--accent-gold);
+  color: var(--accent-amber);
+}
+
+.inv-item:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.inv-item-icon {
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+
+.inv-item-name {
+  font-size: var(--text-sm);
+  line-height: 1.3;
+}
+
+.inv-item-qty {
+  font-family: 'Courier New', monospace;
+  font-size: var(--text-sm);
+  color: var(--accent-gold);
+  font-weight: bold;
+}
+
+.inv-detail {
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  border-radius: 3px;
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.inv-detail-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.inv-detail-icon {
+  font-size: var(--text-xl);
+  line-height: 1;
+}
+
+.inv-detail-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: var(--text-lg);
+  color: var(--accent-amber);
+  font-weight: normal;
+}
+
+.inv-detail-desc {
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.inv-detail-stats {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.inv-detail-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.inv-detail-stat dt {
+  font-family: 'Courier New', monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.inv-detail-stat dd {
+  font-family: 'Courier New', monospace;
+  font-size: var(--text-sm);
+  color: var(--accent-gold);
+}
+
+/* Crew panel */
+.crew-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.crew-card {
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  border-radius: 3px;
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.crew-card-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--space-1);
+}
+
+.crew-card-name {
+  font-size: var(--text-lg);
+  color: var(--accent-amber);
+}
+
+.crew-card-role {
+  font-family: 'Courier New', monospace;
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+  cursor: help;
+}
+
+.crew-card-unstable {
+  font-size: var(--text-sm);
+  color: #e06030;
+  cursor: help;
+  margin-left: auto;
+}
+
+.crew-rel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.crew-rel-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.crew-rel-name {
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+  min-width: 4rem;
+  cursor: help;
+}
+
+.crew-rel-primary {
+  color: var(--accent-gold);
+  font-weight: bold;
+}
+
+.crew-rel-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.crew-rel-bar {
+  flex: 1;
+  height: 0.5rem;
+}
+
+.crew-rel-fill-primary {
+  background: var(--accent-gold) !important;
+  opacity: 1 !important;
+}
+
 /* Responsive */
 @media (max-width: 600px) {
   .header      { flex-direction: column; gap: var(--space-1); }
