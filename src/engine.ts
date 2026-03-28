@@ -10,11 +10,16 @@ export function runWatch(world: World, actionId: ActionId): void {
   world.log = [];
   const result = resolveAction(world, actionId);
   world.log.push(...result.narrativeLines);
-  const event = evaluateTriggers(world);
-  if (event !== null) {
-    world.state.pendingEventId = event.id;
-    world.log.push('');
-    world.log.push(event.description);
+  if (actionId === 'make-port') {
+    world.state.phase = 'in-port';
+    world.state.location = 'nassau';
+  } else {
+    const event = evaluateTriggers(world);
+    if (event !== null) {
+      world.state.pendingEventId = event.id;
+      world.log.push('');
+      world.log.push(event.description);
+    }
   }
   world.state.watch = (world.state.watch % 6) + 1;
   if (world.state.watch === 1) world.state.day++;

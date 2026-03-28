@@ -11,6 +11,7 @@ const WATCH_ACTIONS: { id: ActionId; label: string; short: string }[] = [
   { id: 'fish',      label: 'Fish',      short: 'FSH' },
   { id: 'socialize', label: 'Socialize', short: 'SOC' },
   { id: 'explore',   label: 'Explore',   short: 'EXP' },
+  { id: 'make-port', label: 'Make Port', short: 'PRT' },
 ];
 
 interface OceanProps {

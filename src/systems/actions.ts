@@ -44,6 +44,11 @@ export const ACTIONS: ActionDef[] = [
     description: 'Drop a line. Best when the ship is slow.',
     availableWhen: (w) => w.state.phase === 'at-sea',
   },
+  {
+    id: 'make-port', label: 'Make port',
+    description: 'Steer for Nassau harbour. A port means rest, supplies, and trouble.',
+    availableWhen: (w) => w.state.phase === 'at-sea',
+  },
 ];
 
 export function getAvailableActions(world: World): ActionDef[] {
@@ -103,6 +108,10 @@ export function resolveAction(world: World, actionId: ActionId): ActionResult {
         : 'The line sits in the water for an hour. Nothing takes the hook.'
       );
       xpGains.fishing = success ? 6 : 2;
+      break;
+    }
+    case 'make-port': {
+      lines.push('You sight land on the horizon. The harbour of Nassau opens before you.');
       break;
     }
   }
