@@ -50,3 +50,18 @@ export function openPanel(ui: UIState, panel: PanelView): void {
 export function closePanel(ui: UIState): void {
   ui.panel.value = 'none';
 }
+
+export function enterLocation(
+  ui: UIState,
+  locationId: string,
+): void {
+  ui.panel.value = 'none';
+  ui.scene.value = { type: 'location', locationId };
+}
+
+export function returnToCity(
+  ui: UIState,
+  portId: string,
+): void {
+  ui.scene.value = { type: 'city', portId };
+}

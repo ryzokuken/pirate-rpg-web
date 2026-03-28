@@ -4,6 +4,8 @@ import {
   setScene,
   openPanel,
   closePanel,
+  enterLocation,
+  returnToCity,
 } from './state.ts';
 import { buildNewWorld } from '../bootstrap.ts';
 
@@ -48,5 +50,38 @@ describe('UIState transitions', () => {
     openPanel(ui, 'skills');
     closePanel(ui);
     expect(ui.panel.value).toBe('none');
+  });
+});
+
+describe('enterLocation', () => {
+  it('transitions scene to location type', () => {
+    const world = buildNewWorld();
+    const ui = createUIState(world);
+    enterLocation(ui, 'tavern');
+    expect(ui.scene.value).toEqual({
+      type: 'location',
+      locationId: 'tavern',
+    });
+  });
+
+  it('closes any open panel', () => {
+    const world = buildNewWorld();
+    const ui = createUIState(world);
+    openPanel(ui, 'inventory');
+    enterLocation(ui, 'tavern');
+    expect(ui.panel.value).toBe('none');
+  });
+});
+
+describe('returnToCity', () => {
+  it('transitions scene back to city type', () => {
+    const world = buildNewWorld();
+    const ui = createUIState(world);
+    enterLocation(ui, 'tavern');
+    returnToCity(ui, 'nassau');
+    expect(ui.scene.value).toEqual({
+      type: 'city',
+      portId: 'nassau',
+    });
   });
 });
