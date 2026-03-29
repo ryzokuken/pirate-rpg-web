@@ -33,14 +33,14 @@ export function useItem(world: World, itemId: string): ItemUseResult {
     return { success: false, narrativeLine: '' };
   }
 
-  const updatedInv = removeItem(inventory, itemId, 1);
-  if (!updatedInv) {
-    return { success: false, narrativeLine: `You do not have any ${itemId}.` };
-  }
-
   const def = ITEMS[itemId];
   if (!def) {
     return { success: false, narrativeLine: `Unknown item: ${itemId}.` };
+  }
+
+  const updatedInv = removeItem(inventory, itemId, 1);
+  if (!updatedInv) {
+    return { success: false, narrativeLine: `You do not have any ${def.name}.` };
   }
 
   const clamp = (v: number): number => Math.max(0, Math.min(100, v));
