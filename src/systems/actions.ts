@@ -63,11 +63,12 @@ export interface ActionResult {
 
 export function resolveAction(world: World, actionId: ActionId): ActionResult {
   const playerId = world.playerId;
-  const survival = getComponent(world, 'survival', playerId);
-  const skills   = getComponent(world, 'skills',   playerId);
-  const attrs    = getComponent(world, 'attributes', playerId);
+  const survival   = getComponent(world, 'survival',   playerId);
+  const skills     = getComponent(world, 'skills',     playerId);
+  const attrs      = getComponent(world, 'attributes', playerId);
+  const inventory  = getComponent(world, 'inventory',  playerId);
 
-  if (!survival || !skills || !attrs) return { narrativeLines: [], xpGains: {} };
+  if (!survival || !skills || !attrs || !inventory) return { narrativeLines: [], xpGains: {} };
 
   const penalty = getSkillCheckPenalty(survival);
   const lines:   string[] = [];
@@ -103,14 +104,11 @@ export function resolveAction(world: World, actionId: ActionId): ActionResult {
       break;
     }
     case 'fish': {
-      const fishInventory = getComponent(world, 'inventory', playerId);
       const success = rollSkillCheck(getSkillCheck(attrs.finesse, attrs.wits, skills.fishing, penalty));
       if (success) {
         lines.push("You pull up two decent fish. Fresh catch — it will improve tonight's meal.");
         xpGains.fishing = 6;
-        if (fishInventory) {
-          addComponent(world, 'inventory', playerId, addItem(fishInventory, 'fresh_fish', 2));
-        }
+        addComponent(world, 'inventory', playerId, addItem(inventory, 'fresh_fish', 2));
       } else {
         lines.push('The line sits in the water for an hour. Nothing takes the hook.');
         xpGains.fishing = 2;

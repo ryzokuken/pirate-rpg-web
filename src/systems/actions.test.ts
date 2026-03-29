@@ -1,5 +1,6 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { resolveAction } from './actions.ts';
+import * as skillsModule from './skills.ts';
 import { createWorld, createEntity, addComponent } from '../ecs/world.ts';
 import { createSurvival } from '../components/survival.ts';
 import { createAttributes } from '../components/attributes.ts';
@@ -28,17 +29,18 @@ describe('fish action', () => {
   });
 
   it('adds fresh_fish to inventory on success', () => {
+    vi.spyOn(skillsModule, 'rollSkillCheck').mockReturnValue(true);
     const world = testWorld();
-    // Set high finesse/wits to guarantee success
-    const attrs = world.components.attributes[world.playerId];
-    if (attrs) {
-      attrs.finesse = 10;
-      attrs.wits = 10;
-    }
     resolveAction(world, 'fish');
-    const inv = world.components.inventory[world.playerId];
-    if (inv) {
-      expect(getQuantity(inv, 'fresh_fish')).toBe(2);
-    }
+    vi.restoreAllMocks();
+    expect(getQuantity(world.components.inventory[world.playerId]!, 'fresh_fish')).toBe(2);
+  });
+
+  it('does not add fish to inventory on failure', () => {
+    vi.spyOn(skillsModule, 'rollSkillCheck').mockReturnValue(false);
+    const world = testWorld();
+    resolveAction(world, 'fish');
+    vi.restoreAllMocks();
+    expect(getQuantity(world.components.inventory[world.playerId]!, 'fresh_fish')).toBe(0);
   });
 });
