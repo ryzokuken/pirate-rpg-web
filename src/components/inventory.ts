@@ -35,6 +35,7 @@ export function removeItem(
   itemId: string,
   qty: number,
 ): InventoryComponent | null {
+  if (qty <= 0) return null;
   const slot = inv.slots.find(s => s.itemId === itemId);
   if (!slot || slot.quantity < qty) return null;
   if (slot.quantity === qty) {
