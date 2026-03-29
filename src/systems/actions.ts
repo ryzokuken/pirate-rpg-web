@@ -3,6 +3,7 @@ import { getComponent, addComponent } from '../ecs/world.ts';
 import { tickSurvival, NERVE_RATTLED, getSkillCheckPenalty, type WatchAction } from './survival.ts';
 import { awardXp, rollSkillCheck, getSkillCheck } from './skills.ts';
 import type { SkillName } from '../components/skills.ts';
+import { addItem } from '../components/inventory.ts';
 
 export type ActionId = WatchAction;
 
@@ -102,12 +103,18 @@ export function resolveAction(world: World, actionId: ActionId): ActionResult {
       break;
     }
     case 'fish': {
+      const fishInventory = getComponent(world, 'inventory', playerId);
       const success = rollSkillCheck(getSkillCheck(attrs.finesse, attrs.wits, skills.fishing, penalty));
-      lines.push(success
-        ? "You pull up two decent fish. Fresh catch — it will improve tonight's meal."
-        : 'The line sits in the water for an hour. Nothing takes the hook.'
-      );
-      xpGains.fishing = success ? 6 : 2;
+      if (success) {
+        lines.push("You pull up two decent fish. Fresh catch — it will improve tonight's meal.");
+        xpGains.fishing = 6;
+        if (fishInventory) {
+          addComponent(world, 'inventory', playerId, addItem(fishInventory, 'fresh_fish', 2));
+        }
+      } else {
+        lines.push('The line sits in the water for an hour. Nothing takes the hook.');
+        xpGains.fishing = 2;
+      }
       break;
     }
     case 'make-port': {
