@@ -21,6 +21,7 @@ const USE_LINES: Record<string, string> = {
     'You drink the water ration slowly. Clean water is never wasted.',
   grog: 'You drink the grog. It burns, then spreads warm through your chest.',
   rum: 'You take a long pull of rum. The world softens a little.',
+  // TODO: bandages are a no-op until ItemDef gains vigorRestore/woundClear fields
   bandages: 'You apply the bandages as best you can.',
 };
 
