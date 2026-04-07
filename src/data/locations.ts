@@ -21,6 +21,11 @@ export interface LocationActionDef {
   discoveryReveals?: string[];
 }
 
+export interface ShopItem {
+  itemId: string;
+  price: number;
+}
+
 export interface LocationDef {
   id: string;
   name: string;
@@ -28,6 +33,7 @@ export interface LocationDef {
   description: string;
   npcsPresent?: string[];
   actions: LocationActionDef[];
+  shopItems?: ShopItem[];
 }
 
 export const LOCATIONS: Record<string, LocationDef> = {
@@ -130,6 +136,10 @@ export const LOCATIONS: Record<string, LocationDef> = {
         ],
       },
     ],
+    shopItems: [
+      { itemId: 'grog', price: 3 },
+      { itemId: 'rum', price: 5 },
+    ],
   },
   market: {
     id: 'market',
@@ -163,6 +173,15 @@ export const LOCATIONS: Record<string, LocationDef> = {
           },
         ],
       },
+    ],
+    shopItems: [
+      { itemId: 'hardtack', price: 2 },
+      { itemId: 'salt_pork', price: 5 },
+      { itemId: 'water_ration', price: 2 },
+      { itemId: 'bandages', price: 4 },
+      { itemId: 'citrus', price: 6 },
+      { itemId: 'rope', price: 8 },
+      { itemId: 'fishing_line', price: 3 },
     ],
   },
   shipyard: {
