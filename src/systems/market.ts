@@ -28,6 +28,11 @@ export function buyItem(
     };
   }
 
+  const isNewSlot = !inventory.slots.find(s => s.itemId === itemId);
+  if (isNewSlot && inventory.slots.length >= inventory.capacity) {
+    return { success: false, narrativeLine: 'Your pack is full.' };
+  }
+
   const updated = addItem(
     { ...inventory, coin: inventory.coin - price },
     itemId,
