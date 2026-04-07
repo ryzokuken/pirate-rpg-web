@@ -8,6 +8,7 @@ export interface RecipeDef {
   awardSkill?:  SkillName;
   awardXp?:     number;
   description:  string;
+  successLine:  string;
 }
 
 export const RECIPES: Record<string, RecipeDef> = {
@@ -18,6 +19,7 @@ export const RECIPES: Record<string, RecipeDef> = {
     output:      { itemId: 'cooked_fish', qty: 1 },
     awardSkill:  'cooking',
     awardXp:     8,
-    description: 'Turn raw fish into a proper meal over the ship\'s fire.',
+    description:  'Turn raw fish into a proper meal over the ship\'s fire.',
+    successLine:  'You cook the fish properly. The smell makes your stomach growl.',
   },
 };

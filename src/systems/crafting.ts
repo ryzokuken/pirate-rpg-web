@@ -50,8 +50,5 @@ export function craftItem(world: World, recipeId: string): CraftResult {
     addComponent(world, 'skills', pid, updatedSkills);
   }
 
-  return {
-    success: true,
-    narrativeLine: 'You cook the fish properly. The smell makes your stomach growl.',
-  };
+  return { success: true, narrativeLine: recipe.successLine };
 }
