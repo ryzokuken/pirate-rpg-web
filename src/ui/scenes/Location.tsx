@@ -2,12 +2,15 @@ import type { World } from '../../ecs/types.ts';
 import type { UIState } from '../state.ts';
 import { returnToCity } from '../state.ts';
 import { LOCATIONS, type LocationActionDef } from '../../data/locations.ts';
+import { ITEMS } from '../../data/items.ts';
+import { getComponent } from '../../ecs/world.ts';
 
 interface LocationProps {
   world: World;
   ui: UIState;
   locationId: string;
   onLocationAction: (action: LocationActionDef) => void;
+  onBuyItem: (itemId: string, price: number) => void;
 }
 
 export function Location({
@@ -15,12 +18,15 @@ export function Location({
   ui,
   locationId,
   onLocationAction,
+  onBuyItem,
 }: LocationProps) {
   const loc = LOCATIONS[locationId];
   if (!loc) return <p>Unknown location: {locationId}</p>;
 
   const portId = world.state.location;
   const { log } = world;
+  const inv = getComponent(world, 'inventory', world.playerId);
+  const coin = inv?.coin ?? 0;
 
   return (
     <div class="loc-scene">
@@ -48,6 +54,36 @@ export function Location({
         )}
       </div>
       <div class="loc-actions">
+        {loc.shopItems && loc.shopItems.length > 0 && (
+          <section class="loc-shop" aria-label="Shop">
+            <header class="loc-shop-header">
+              <span class="loc-shop-title">Wares</span>
+              <span class="loc-shop-coin" aria-label={`You have ${coin} coin`}>
+                {coin} coin
+              </span>
+            </header>
+            <ul class="loc-shop-list" role="list">
+              {loc.shopItems.map(({ itemId, price }) => {
+                const def = ITEMS[itemId];
+                if (!def) return null;
+                const canAfford = coin >= price;
+                return (
+                  <li key={itemId}>
+                    <button
+                      class={`loc-shop-item${canAfford ? '' : ' loc-shop-item-disabled'}`}
+                      onClick={() => onBuyItem(itemId, price)}
+                      disabled={!canAfford}
+                      aria-label={`Buy ${def.name} for ${price} coin`}
+                    >
+                      <span class="loc-shop-item-name">{def.name}</span>
+                      <span class="loc-shop-item-price">{price}¢</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
         <ul class="loc-action-list" role="list">
           {loc.actions.map(action => (
             <li key={action.id}>

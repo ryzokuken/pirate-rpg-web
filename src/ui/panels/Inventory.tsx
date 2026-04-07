@@ -46,9 +46,19 @@ function buildDescription(item: ItemDef): string {
 interface Props {
   world: World;
   ui: UIState;
+  onUseItem: (itemId: string) => void;
 }
 
-export function Inventory({ world, ui }: Props) {
+function isUsable(item: ItemDef): boolean {
+  return (
+    item.bellyRestore     !== undefined
+    || item.hydrationRestore !== undefined
+    || item.sobrietyChange   !== undefined
+    || item.nerveChange      !== undefined
+  );
+}
+
+export function Inventory({ world, ui, onUseItem }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const inv = getComponent(world, 'inventory', world.playerId);
 
@@ -124,6 +134,15 @@ export function Inventory({ world, ui }: Props) {
               <dd>{selectedSlot.quantity}</dd>
             </div>
           </dl>
+          {isUsable(selectedItem) && (
+            <button
+              class="inv-use-btn"
+              onClick={() => onUseItem(selectedItem.id)}
+              aria-label={`Use ${selectedItem.name}`}
+            >
+              Use
+            </button>
+          )}
         </section>
       )}
 

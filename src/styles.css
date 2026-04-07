@@ -1086,6 +1086,107 @@ body {
   flex-shrink: 0;
 }
 
+/* Location shop */
+.loc-shop {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.loc-shop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-1);
+}
+
+.loc-shop-title {
+  font-family: 'Courier New', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.loc-shop-coin {
+  font-family: 'Courier New', monospace;
+  font-size: var(--text-sm);
+  color: var(--accent-gold);
+}
+
+.loc-shop-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.loc-shop-item {
+  background: var(--btn-sea);
+  border: 1px solid var(--btn-border);
+  color: var(--text-primary);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: var(--text-sm);
+  padding: 0.3rem var(--space-1);
+  cursor: pointer;
+  border-radius: 3px;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  transition: background 0.1s, border-color 0.1s, color 0.1s;
+}
+
+.loc-shop-item:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent-gold);
+  color: var(--accent-amber);
+}
+
+.loc-shop-item:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.loc-shop-item-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.loc-shop-item-name {
+  font-size: var(--text-sm);
+}
+
+.loc-shop-item-price {
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  color: var(--accent-gold);
+}
+
+/* Inventory Use button */
+.inv-use-btn {
+  margin-top: var(--space-1);
+  background: var(--btn-sea);
+  border: 1px solid var(--accent-gold);
+  color: var(--accent-gold);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: var(--text-sm);
+  padding: 0.35rem var(--space-2);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background 0.1s, color 0.1s;
+}
+
+.inv-use-btn:hover {
+  background: var(--bg-hover);
+  color: var(--accent-amber);
+  border-color: var(--accent-amber);
+}
+
+.inv-use-btn:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
 @media (max-width: 600px) {
   .city-grid {
     grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));

@@ -4,7 +4,7 @@ import './styles.css';
 import { loadWorld } from './save.ts';
 import { buildNewWorld } from './bootstrap.ts';
 import {
-  runWatch, runLocationAction, departPort,
+  runWatch, runLocationAction, runBuyItem, runUseItem, departPort,
 } from './engine.ts';
 import { createUIState, deriveScene } from './ui/state.ts';
 import { App } from './ui/App.tsx';
@@ -27,6 +27,16 @@ function main(): void {
     tick.value++;
   }
 
+  function onBuyItem(itemId: string, price: number): void {
+    runBuyItem(world, itemId, price);
+    tick.value++;
+  }
+
+  function onUseItem(itemId: string): void {
+    runUseItem(world, itemId);
+    tick.value++;
+  }
+
   function onDepart(): void {
     departPort(world);
     ui.scene.value = deriveScene(world);
@@ -44,6 +54,8 @@ function main(): void {
         tick={tick.value}
         onAction={onAction}
         onLocationAction={onLocationAction}
+        onBuyItem={onBuyItem}
+        onUseItem={onUseItem}
         onDepart={onDepart}
       />,
       root as HTMLElement,

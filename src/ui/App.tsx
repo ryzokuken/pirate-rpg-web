@@ -19,11 +19,13 @@ interface AppProps {
   tick: number;
   onAction: (id: ActionId) => void;
   onLocationAction: (action: LocationActionDef) => void;
+  onBuyItem: (itemId: string, price: number) => void;
+  onUseItem: (itemId: string) => void;
   onDepart: () => void;
 }
 
 export function App({
-  world, ui, onAction, onLocationAction, onDepart,
+  world, ui, onAction, onLocationAction, onBuyItem, onUseItem, onDepart,
 }: AppProps) {
   const scene = ui.scene.value;
   const panel = ui.panel.value;
@@ -34,9 +36,9 @@ export function App({
       <main class="scene-viewport" aria-live="polite">
         {panel === 'none'
           ? renderScene(
-            scene, world, ui, onAction, onLocationAction, onDepart,
+            scene, world, ui, onAction, onLocationAction, onBuyItem, onDepart,
           )
-          : renderPanel(panel, world, ui)}
+          : renderPanel(panel, world, ui, onUseItem)}
       </main>
     </>
   );
@@ -48,6 +50,7 @@ function renderScene(
   ui: UIState,
   onAction: (id: ActionId) => void,
   onLocationAction: (action: LocationActionDef) => void,
+  onBuyItem: (itemId: string, price: number) => void,
   onDepart: () => void,
 ) {
   switch (scene.type) {
@@ -69,6 +72,7 @@ function renderScene(
           ui={ui}
           locationId={scene.locationId}
           onLocationAction={onLocationAction}
+          onBuyItem={onBuyItem}
         />
       );
     default:
@@ -76,14 +80,19 @@ function renderScene(
   }
 }
 
-function renderPanel(panel: PanelView, world: World, ui: UIState) {
+function renderPanel(
+  panel: PanelView,
+  world: World,
+  ui: UIState,
+  onUseItem: (itemId: string) => void,
+) {
   switch (panel) {
     case 'character':
       return <Character world={world} ui={ui} />;
     case 'skills':
       return <Skills world={world} ui={ui} />;
     case 'inventory':
-      return <Inventory world={world} ui={ui} />;
+      return <Inventory world={world} ui={ui} onUseItem={onUseItem} />;
     case 'crew':
       return <Crew world={world} ui={ui} />;
     case 'map':

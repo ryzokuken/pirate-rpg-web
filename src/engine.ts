@@ -5,6 +5,8 @@ import { evaluateTriggers } from './systems/events.ts';
 import { saveWorld } from './save.ts';
 import { resolveLocationAction } from './systems/location-actions.ts';
 import type { LocationActionDef } from './data/locations.ts';
+import { buyItem } from './systems/market.ts';
+import { useItem } from './systems/item-use.ts';
 
 export function runWatch(world: World, actionId: ActionId): void {
   world.log = [];
@@ -46,6 +48,24 @@ export function departPort(world: World): void {
     'The lines are cast off. The harbour shrinks behind you '
     + 'as the sails fill.',
   );
+  saveWorld(world);
+}
+
+export function runBuyItem(
+  world: World,
+  itemId: string,
+  price: number,
+): void {
+  world.log = [];
+  const result = buyItem(world, itemId, price);
+  if (result.narrativeLine) world.log.push(result.narrativeLine);
+  saveWorld(world);
+}
+
+export function runUseItem(world: World, itemId: string): void {
+  world.log = [];
+  const result = useItem(world, itemId);
+  if (result.narrativeLine) world.log.push(result.narrativeLine);
   saveWorld(world);
 }
 
