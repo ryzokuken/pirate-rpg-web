@@ -2,7 +2,7 @@ import { createWorld, createEntity, addComponent } from './ecs/world.ts';
 import { createSurvival } from './components/survival.ts';
 import { createAttributes } from './components/attributes.ts';
 import { createSkills } from './components/skills.ts';
-import { createInventory } from './components/inventory.ts';
+import { createInventory, addItem } from './components/inventory.ts';
 import { createWounds } from './components/wounds.ts';
 import { createRank } from './components/rank.ts';
 import { createNpc } from './components/npc.ts';
@@ -18,7 +18,16 @@ export function buildNewWorld(): World {
   addComponent(world, 'survival',   playerId, createSurvival());
   addComponent(world, 'attributes', playerId, attrs);
   addComponent(world, 'skills',     playerId, createSkills());
-  addComponent(world, 'inventory',  playerId, createInventory(attrs.brawn));
+  const startingInv = [
+    ['hardtack',    3],
+    ['water_ration', 2],
+    ['bandages',    1],
+  ] as const;
+  let inv = { ...createInventory(attrs.brawn), coin: 50 };
+  for (const [itemId, qty] of startingInv) {
+    inv = addItem(inv, itemId, qty);
+  }
+  addComponent(world, 'inventory',  playerId, inv);
   addComponent(world, 'wounds',     playerId, createWounds());
   addComponent(world, 'rank',       playerId, createRank());
   addComponent(world, 'discovery',  playerId, createDiscovery(['docks', 'tavern', 'market']));

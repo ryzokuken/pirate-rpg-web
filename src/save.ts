@@ -20,6 +20,10 @@ export function loadWorld(): World | null {
         createDiscovery(['docks', 'tavern', 'market']),
       );
     }
+    const inv = getComponent(world, 'inventory', world.playerId);
+    if (inv) {
+      inv.coin ??= 0;
+    }
     return world;
   } catch {
     return null;
