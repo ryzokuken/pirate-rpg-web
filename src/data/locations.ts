@@ -3,12 +3,13 @@ import type { SkillName } from '../components/skills.ts';
 export type DiscoveryState = 'unknown' | 'hinted' | 'known';
 
 export interface LocationEffect {
-  type: 'narrative' | 'xp' | 'survival';
+  type: 'narrative' | 'xp' | 'survival' | 'craft';
   text: string;
   skill?: SkillName;
   amount?: number;
   stat?: string;
   delta?: number;
+  recipeId?: string;
 }
 
 export interface LocationActionDef {
@@ -62,6 +63,18 @@ export const LOCATIONS: Record<string, LocationDef> = {
           },
         ],
         discoveryReveals: ['shipyard'],
+      },
+      {
+        id: 'docks_cook_fish',
+        label: 'Cook your catch',
+        description: 'Turn raw fish into a proper meal (requires fresh fish)',
+        effects: [
+          {
+            type: 'craft',
+            recipeId: 'cook_fish',
+            text: 'You set up your cook pot on the dock.',
+          },
+        ],
       },
     ],
   },

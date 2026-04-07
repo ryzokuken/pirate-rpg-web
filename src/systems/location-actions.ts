@@ -5,6 +5,7 @@ import { getComponent, addComponent } from '../ecs/world.ts';
 import { awardXp } from './skills.ts';
 import { hintLocation } from '../components/discovery.ts';
 import type { SurvivalComponent } from '../components/survival.ts';
+import { craftItem } from './crafting.ts';
 
 export interface LocationActionResult {
   narrativeLines: string[];
@@ -46,6 +47,11 @@ export function resolveLocationAction(
         ...updatedSurvival,
         [stat]: clampStat(updatedSurvival[stat] + effect.delta),
       };
+    }
+
+    if (effect.type === 'craft' && effect.recipeId) {
+      const craftResult = craftItem(world, effect.recipeId);
+      if (craftResult.narrativeLine) lines.push(craftResult.narrativeLine);
     }
   }
 
