@@ -69,11 +69,7 @@ export const LOCATIONS: Record<string, LocationDef> = {
         label: 'Cook your catch',
         description: 'Turn raw fish into a proper meal (requires fresh fish)',
         effects: [
-          {
-            type: 'craft',
-            recipeId: 'cook_fish',
-            text: 'You set up your cook pot on the dock.',
-          },
+          { type: 'craft', recipeId: 'cook_fish', text: '' },
         ],
       },
     ],
