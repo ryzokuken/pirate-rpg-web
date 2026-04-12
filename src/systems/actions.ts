@@ -3,6 +3,7 @@ import { getComponent, addComponent } from '../ecs/world.ts';
 import { tickSurvival, NERVE_RATTLED, getSkillCheckPenalty, type WatchAction } from './survival.ts';
 import { awardXp, rollSkillCheck, getSkillCheck } from './skills.ts';
 import type { SkillName } from '../components/skills.ts';
+import { addItem } from '../components/inventory.ts';
 
 export type ActionId = WatchAction;
 
@@ -44,6 +45,11 @@ export const ACTIONS: ActionDef[] = [
     description: 'Drop a line. Best when the ship is slow.',
     availableWhen: (w) => w.state.phase === 'at-sea',
   },
+  {
+    id: 'make-port', label: 'Make port',
+    description: 'Steer for Nassau harbour. A port means rest, supplies, and trouble.',
+    availableWhen: (w) => w.state.phase === 'at-sea',
+  },
 ];
 
 export function getAvailableActions(world: World): ActionDef[] {
@@ -57,11 +63,12 @@ export interface ActionResult {
 
 export function resolveAction(world: World, actionId: ActionId): ActionResult {
   const playerId = world.playerId;
-  const survival = getComponent(world, 'survival', playerId);
-  const skills   = getComponent(world, 'skills',   playerId);
-  const attrs    = getComponent(world, 'attributes', playerId);
+  const survival   = getComponent(world, 'survival',   playerId);
+  const skills     = getComponent(world, 'skills',     playerId);
+  const attrs      = getComponent(world, 'attributes', playerId);
+  const inventory  = getComponent(world, 'inventory',  playerId);
 
-  if (!survival || !skills || !attrs) return { narrativeLines: [], xpGains: {} };
+  if (!survival || !skills || !attrs || !inventory) return { narrativeLines: [], xpGains: {} };
 
   const penalty = getSkillCheckPenalty(survival);
   const lines:   string[] = [];
@@ -98,11 +105,18 @@ export function resolveAction(world: World, actionId: ActionId): ActionResult {
     }
     case 'fish': {
       const success = rollSkillCheck(getSkillCheck(attrs.finesse, attrs.wits, skills.fishing, penalty));
-      lines.push(success
-        ? "You pull up two decent fish. Fresh catch — it will improve tonight's meal."
-        : 'The line sits in the water for an hour. Nothing takes the hook.'
-      );
-      xpGains.fishing = success ? 6 : 2;
+      if (success) {
+        lines.push("You pull up two decent fish. Fresh catch — it will improve tonight's meal.");
+        xpGains.fishing = 6;
+        addComponent(world, 'inventory', playerId, addItem(inventory, 'fresh_fish', 2));
+      } else {
+        lines.push('The line sits in the water for an hour. Nothing takes the hook.');
+        xpGains.fishing = 2;
+      }
+      break;
+    }
+    case 'make-port': {
+      lines.push('You sight land on the horizon. The harbour of Nassau opens before you.');
       break;
     }
   }

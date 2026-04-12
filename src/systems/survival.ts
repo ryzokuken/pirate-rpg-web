@@ -3,7 +3,7 @@ import type { SurvivalComponent } from '../components/survival.ts';
 export const NERVE_RATTLED  = 35;
 export const NERVE_UNHINGED = 75;
 
-export type WatchAction = 'work' | 'train' | 'rest' | 'socialize' | 'explore' | 'fish';
+export type WatchAction = 'work' | 'train' | 'rest' | 'socialize' | 'explore' | 'fish' | 'make-port';
 
 interface Decay { belly: number; hydration: number; vigor: number; }
 
@@ -14,6 +14,7 @@ const DECAY: Record<WatchAction, Decay> = {
   socialize: { belly: -5,  hydration: -8,  vigor:  -5 },
   explore:   { belly: -6,  hydration: -8,  vigor:  -7 },
   fish:      { belly: -5,  hydration: -9,  vigor:  -8 },
+  'make-port': { belly: 0, hydration: 0, vigor: 0 },
 };
 
 const clamp = (v: number): number => Math.max(0, Math.min(100, v));
@@ -32,6 +33,9 @@ export function tickSurvival(s: SurvivalComponent, action: WatchAction): Surviva
 
   if (action === 'rest' && sobriety >= 25) {
     nerve = clamp(nerve + (nerve < 55 ? 5 : -3));
+  }
+  if (action === 'make-port') {
+    // No additional effects for making port beyond base tick.
   }
   if (sobriety < 25) nerve = clamp(nerve - 2); // cascade 3
 
