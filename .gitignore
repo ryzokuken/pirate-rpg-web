@@ -18,7 +18,8 @@ Thumbs.db
 # Tool caches
 .superpowers/
 .remember/
-.claude/
+.claude/*
+!.claude/settings.json
 
 # Vite
 *.local
